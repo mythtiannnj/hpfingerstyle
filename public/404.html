@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>404 · ChrisFingerstyle</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: #0a0910; color: #f4f1f8; font-family: 'Inter', system-ui, sans-serif;
+      min-height: 100vh; display: flex; align-items: center; justify-content: center;
+      text-align: center; padding: 2rem;
+      background-image: radial-gradient(1200px 600px at 50% -10%, rgba(139,92,246,0.15), transparent 60%);
+    }
+    .avatar {
+      width: 72px; height: 72px; border-radius: 50%; object-fit: cover;
+      margin: 0 auto 1.5rem; display: block; border: 2px solid #8b5cf6;
+      box-shadow: 0 0 0 4px rgba(139,92,246,0.15);
+    }
+    .code {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(5rem, 15vw, 8rem); font-weight: 700;
+      line-height: 1; letter-spacing: -0.04em;
+      background: linear-gradient(135deg,#d8c7ff,#8b5cf6 50%,#f472b6);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      margin-bottom: 1rem;
+    }
+    h1 { font-family: 'Space Grotesk', sans-serif; font-size: 1.6rem; font-weight: 600; margin-bottom: 0.6rem; }
+    p { color: #a89eb8; margin-bottom: 2rem; max-width: 400px; line-height: 1.6; }
+    a {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.85rem 1.8rem; border-radius: 40px;
+      background: linear-gradient(135deg, #8b5cf6, #7c3aed);
+      color: white; text-decoration: none; font-weight: 600;
+      box-shadow: 0 10px 25px -8px rgba(139,92,246,0.5); transition: transform 0.2s;
+    }
+    a:hover { transform: translateY(-2px); }
+  </style>
+</head>
+<body>
+  <div>
+    <img src="https://i.imgur.com/695iFtA.jpeg" alt="Chris" class="avatar" />
+    <div class="code">404</div>
+    <h1>This string is out of tune 🎸</h1>
+    <p>The page you're looking for doesn't exist or has been moved.</p>
+    <a href="/"><i class="fas fa-home"></i> Back to Home</a>
+  </div>
+</body>
+</html>
