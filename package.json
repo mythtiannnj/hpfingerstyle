@@ -1,0 +1,16 @@
+{
+  "name": "chrisfingerstyle",
+  "version": "4.0.0",
+  "description": "Personal homepage for Chris - Beginner Fingerstyle Guitarist",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "vercel dev"
+  },
+  "dependencies": {
+    "express": "^4.18.2"
+  },
+  "engines": {
+    "node": "18.x"
+  }
+}
