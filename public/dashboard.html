@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ChrisFingerstyle · Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <style>
+    :root {
+      --bg: #0a0910; --bg-elev: #121018; --bg-card: #191621; --bg-hover: #221d2d;
+      --border: #2a2435; --border-soft: #1e1a27;
+      --text: #f4f1f8; --text-muted: #a89eb8; --text-dim: #6b627c;
+      --accent: #b794f6; --accent-strong: #8b5cf6; --accent-glow: rgba(139,92,246,0.35);
+      --green: #34d399; --pink: #f472b6;
+      --radius-sm: 12px; --radius-md: 20px; --radius-lg: 28px;
+      --shadow-lg: 0 24px 60px -20px rgba(0,0,0,0.8);
+      --font-display: 'Space Grotesk', 'Inter', sans-serif;
+      --font-body: 'Inter', system-ui, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: var(--bg); color: var(--text); font-family: var(--font-body);
+      -webkit-font-smoothing: antialiased; min-height: 100vh;
+      background-image:
+        radial-gradient(900px 500px at 0% -10%, rgba(139,92,246,0.12), transparent 60%),
+        radial-gradient(700px 400px at 100% 5%, rgba(244,114,182,0.07), transparent 55%);
+    }
+    .app { max-width: 1000px; margin: 0 auto; padding: 1.25rem 1.5rem 3rem; }
+
+    .header {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 0.85rem 1rem; margin-bottom: 2rem;
+      background: rgba(18,16,24,0.72); backdrop-filter: blur(20px) saturate(160%);
+      -webkit-backdrop-filter: blur(20px) saturate(160%);
+      border: 1px solid var(--border-soft); border-radius: var(--radius-lg);
+      position: sticky; top: 1rem; z-index: 50;
+    }
+    .brand { display: flex; align-items: center; gap: 0.7rem; text-decoration: none; }
+    .brand-avatar {
+      width: 40px; height: 40px; border-radius: 50%; object-fit: cover;
+      border: 2px solid var(--accent-strong);
+      box-shadow: 0 0 0 3px rgba(139,92,246,0.15);
+    }
+    .brand-name {
+      font-family: var(--font-display); font-size: 1.3rem; font-weight: 700;
+      letter-spacing: -0.025em;
+      background: linear-gradient(135deg,#d8c7ff,#8b5cf6 55%,#f472b6);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .icon-btn {
+      width: 44px; height: 44px; border-radius: 12px;
+      border: 1px solid var(--border); background: var(--bg-card);
+      cursor: pointer; display: flex; align-items: center; justify-content: center;
+      color: var(--text-muted); font-size: 0.95rem; text-decoration: none;
+      transition: all 0.25s;
+    }
+    .icon-btn:hover { background: var(--bg-hover); border-color: var(--accent-strong); color: var(--accent); }
+
+    .dashboard-card {
+      background: var(--bg-elev); border-radius: var(--radius-lg);
+      padding: 2.2rem 2rem; border: 1px solid var(--border-soft);
+      animation: fadeUp 0.7s ease both;
+    }
+    @keyframes fadeUp { from { opacity:0; transform:translateY(20px); } to { opacity:1; transform:translateY(0); } }
+
+    .profile-head { display: flex; align-items: center; gap: 1.5rem; margin-bottom: 2rem; flex-wrap: wrap; }
+    .profile-avatar {
+      width: 96px; height: 96px; border-radius: 50%; object-fit: cover;
+      border: 3px solid var(--accent-strong);
+      box-shadow: 0 0 0 5px rgba(139,92,246,0.15), 0 15px 30px -10px var(--accent-glow);
+    }
+    .profile-info h1 {
+      font-family: var(--font-display); font-size: 2rem; font-weight: 700;
+      letter-spacing: -0.025em; margin-bottom: 0.3rem;
+    }
+    .profile-info .handle {
+      font-family: var(--font-mono); color: var(--accent); font-size: 0.88rem; margin-bottom: 0.4rem;
+    }
+    .profile-info .tagline { color: var(--text-muted); font-size: 0.93rem; }
+    .divider { height: 1px; background: var(--border-soft); margin: 2rem 0; }
+
+    .about-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 2rem; }
+    .about-text h2 {
+      font-family: var(--font-display); font-size: 1.15rem; font-weight: 600; margin-bottom: 1rem;
+    }
+    .about-text p { color: var(--text-muted); line-height: 1.7; margin-bottom: 1rem; font-size: 0.93rem; }
+    .about-text strong { color: var(--text); }
+
+    .skill-card {
+      background: var(--bg-card); border-radius: var(--radius-md);
+      padding: 1.5rem; border: 1px solid var(--border-soft);
+      text-align: center; position: relative; overflow: hidden;
+    }
+    .skill-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--accent), var(--pink));
+    }
+    .skill-icon {
+      width: 54px; height: 54px; border-radius: 16px;
+      background: linear-gradient(135deg, var(--accent-strong), #7c3aed);
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 0.95rem; font-size: 1.5rem; color: white;
+      box-shadow: 0 10px 25px -8px var(--accent-glow);
+    }
+    .skill-label {
+      font-size: 0.7rem; color: var(--text-dim); text-transform: uppercase;
+      letter-spacing: 0.15em; font-weight: 600; margin-bottom: 0.4rem;
+    }
+    .skill-value {
+      font-family: var(--font-display); font-size: 1.75rem; font-weight: 700;
+      background: linear-gradient(135deg,#d8c7ff,#8b5cf6 50%,#f472b6);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      margin-bottom: 0.95rem;
+    }
+    .skill-bar {
+      background: var(--border-soft); height: 8px; border-radius: 40px;
+      overflow: hidden; margin-bottom: 0.6rem;
+    }
+    .skill-bar-fill {
+      height: 100%; width: 25%;
+      background: linear-gradient(90deg, var(--accent-strong), var(--accent), var(--pink));
+      border-radius: 40px;
+      box-shadow: 0 0 12px var(--accent-glow);
+      animation: fillBar 1.4s ease 0.3s both;
+    }
+    @keyframes fillBar { from { width: 0; } }
+    .skill-note {
+      font-size: 0.75rem; color: var(--text-dim);
+      display: inline-flex; align-items: center; gap: 0.4rem;
+    }
+    .skill-note i { color: var(--green); }
+
+    .back-link {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      margin-top: 2.2rem; color: var(--accent); text-decoration: none;
+      font-weight: 500; font-size: 0.88rem; transition: gap 0.25s;
+    }
+    .back-link:hover { gap: 0.8rem; }
+
+    @media (max-width: 720px) {
+      .about-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+      .dashboard-card { padding: 1.6rem 1.3rem; }
+      .profile-head { gap: 1rem; }
+      .profile-avatar { width: 72px; height: 72px; }
+      .profile-info h1 { font-size: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <a href="/" class="brand">
+        <img src="https://i.imgur.com/695iFtA.jpeg" alt="Chris avatar" class="brand-avatar" id="brandAvatar" />
+        <span class="brand-name">chrisfingerstyle</span>
+      </a>
+      <div style="display:flex;gap:0.5rem;">
+        <a href="/tuner" class="icon-btn" title="Tuner" aria-label="Tuner"><i class="fas fa-microphone"></i></a>
+        <a href="/" class="icon-btn" title="Home" aria-label="Home"><i class="fas fa-home"></i></a>
+      </div>
+    </header>
+
+    <div class="dashboard-card">
+      <div class="profile-head">
+        <img src="https://i.imgur.com/695iFtA.jpeg" alt="Chris" class="profile-avatar" id="profileAvatar" />
+        <div class="profile-info">
+          <h1>Chris</h1>
+          <div class="handle">@chrisfingerstyle</div>
+          <div class="tagline" id="profileBio">Beginner fingerstyle guitarist — still learning, one pluck at a time.</div>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="about-grid">
+        <div class="about-text">
+          <h2>About Me</h2>
+          <p>
+            Hey! I'm <strong>Chris</strong>, a <strong>beginner fingerstyle guitarist</strong>
+            documenting my journey from first arpeggios to full arrangements.
+          </p>
+          <p>
+            I share the tablature I'm currently practicing — every tab in the navigator is one
+            I've personally played through (or am still struggling with 😅).
+          </p>
+          <p>
+            This is a learning space, not a showcase. Expect honest progress,
+            simple arrangements, and lots of practice notes.
+          </p>
+        </div>
+
+        <div class="skill-card">
+          <div class="skill-icon"><i class="fas fa-guitar"></i></div>
+          <div class="skill-label">Skill Level</div>
+          <div class="skill-value">Beginner</div>
+          <div class="skill-bar">
+            <div class="skill-bar-fill"></div>
+          </div>
+          <div class="skill-note"><i class="fas fa-seedling"></i> Still learning daily</div>
+        </div>
+      </div>
+
+      <a href="/" class="back-link">
+        <i class="fas fa-arrow-left"></i> Back to Home
+      </a>
+    </div>
+  </div>
+
+  <script>
+    fetch('/api/profile').then(r => r.json()).then(p => {
+      if (p.avatar) {
+        document.getElementById('brandAvatar').src = p.avatar;
+        document.getElementById('profileAvatar').src = p.avatar;
+      }
+      if (p.bio) document.getElementById('profileBio').textContent = p.bio;
+    }).catch(() => {});
+  </script>
+</body>
+</html>
