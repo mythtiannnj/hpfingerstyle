@@ -1,0 +1,52 @@
+{
+  "profile": {
+    "name": "Chris",
+    "handle": "chrisfingerstyle",
+    "bio": "Beginner fingerstyle guitarist — still learning, one pluck at a time.",
+    "skill": "Beginner",
+    "avatar": "https://i.imgur.com/695iFtA.jpeg"
+  },
+  "tabs": [
+    {
+      "id": "tab-001",
+      "title": "Scarborough Fair (Simplified)",
+      "description": "Beginner-friendly fingerstyle arrangement in A minor.",
+      "tuning": "Standard (E A D G B E)",
+      "tuningPreset": "standard",
+      "capo": 0,
+      "driveUrl": "https://drive.google.com/file/d/EXAMPLE_ID_1/view",
+      "difficulty": "Beginner",
+      "status": "learning",
+      "date": "2025-01-15"
+    },
+    {
+      "id": "tab-002",
+      "title": "Ode to Joy",
+      "description": "Classic melody, great for first fingerstyle practice.",
+      "tuning": "Standard (E A D G B E)",
+      "tuningPreset": "standard",
+      "capo": 0,
+      "driveUrl": "https://drive.google.com/file/d/EXAMPLE_ID_2/view",
+      "difficulty": "Beginner",
+      "status": "completed",
+      "date": "2025-01-20"
+    },
+    {
+      "id": "tab-003",
+      "title": "Greensleeves (Intro)",
+      "description": "Just the first section — arpeggio practice.",
+      "tuning": "Drop D (D A D G B E)",
+      "tuningPreset": "drop-d",
+      "capo": 2,
+      "driveUrl": "https://drive.google.com/file/d/EXAMPLE_ID_3/view",
+      "difficulty": "Beginner",
+      "status": "paused",
+      "date": "2025-02-02"
+    }
+  ],
+  "practiceLog": [
+    { "date": "2025-02-02", "note": "Started Greensleeves intro — Drop D tuning is tricky" },
+    { "date": "2025-01-20", "note": "Nailed Ode to Joy! First full song 🎉" },
+    { "date": "2025-01-15", "note": "First fingerstyle tab — Scarborough Fair" }
+  ]
+}
