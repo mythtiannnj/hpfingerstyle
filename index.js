@@ -7,6 +7,7 @@ const config = JSON.parse(fs.readFileSync(path.join(__dirname, 'config.json'), '
 
 app.use(express.json());
 
+// ---------- API ----------
 app.get('/api/profile', (req, res) => res.json(config.profile));
 
 app.get('/api/tabs', (req, res) => {
@@ -39,11 +40,21 @@ app.get('/api/practice-log', (req, res) => {
   res.json(log);
 });
 
-app.get('/dashboard', (req, res) => res.sendFile(path.join(__dirname, 'public', 'dashboard.html')));
-app.get('/tuner', (req, res) => res.sendFile(path.join(__dirname, 'public', 'tuner.html')));
-app.get('/', (req, res) => res.sendFile(path.join(__dirname, 'public', 'index.html')));
+// ---------- Pages ----------
+app.get('/dashboard', (req, res) =>
+  res.sendFile(path.join(__dirname, 'public', 'dashboard.html'))
+);
+app.get('/', (req, res) =>
+  res.sendFile(path.join(__dirname, 'public', 'index.html'))
+);
 
-app.use((req, res) => res.status(404).sendFile(path.join(__dirname, 'public', '404.html')));
+// ---------- Static ----------
+app.use(express.static(path.join(__dirname, 'public')));
+
+// ---------- Errors ----------
+app.use((req, res) =>
+  res.status(404).sendFile(path.join(__dirname, 'public', '404.html'))
+);
 app.use((err, req, res, next) => {
   console.error(err);
   res.status(500).sendFile(path.join(__dirname, 'public', '500.html'));
