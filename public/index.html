@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ChrisFingerstyle · Home</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <style>
+    :root {
+      --bg: #0a0910;
+      --bg-elev: #121018;
+      --bg-card: #191621;
+      --bg-hover: #221d2d;
+      --border: #2a2435;
+      --border-soft: #1e1a27;
+      --text: #f4f1f8;
+      --text-muted: #a89eb8;
+      --text-dim: #6b627c;
+      --accent: #b794f6;
+      --accent-strong: #8b5cf6;
+      --accent-glow: rgba(139, 92, 246, 0.35);
+      --green: #34d399;
+      --yellow: #fbbf24;
+      --gray: #6b7280;
+      --pink: #f472b6;
+      --radius-sm: 12px;
+      --radius-md: 20px;
+      --radius-lg: 28px;
+      --shadow-lg: 0 24px 60px -20px rgba(0, 0, 0, 0.8);
+      --shadow-drawer: -20px 0 60px -20px rgba(0, 0, 0, 0.6);
+      --font-display: 'Space Grotesk', 'Inter', sans-serif;
+      --font-body: 'Inter', system-ui, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+      --ease: cubic-bezier(0.4, 0, 0.2, 1);
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body { overflow-x: hidden; }
+    body {
+      background: var(--bg); color: var(--text);
+      font-family: var(--font-body);
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      background-image:
+        radial-gradient(900px 500px at 0% -10%, rgba(139, 92, 246, 0.12), transparent 60%),
+        radial-gradient(700px 400px at 100% 5%, rgba(244, 114, 182, 0.07), transparent 55%);
+    }
+    .app { max-width: 1120px; margin: 0 auto; padding: 1.25rem 1.5rem 3rem; width: 100%; }
+
+    /* ---------- HEADER ---------- */
+    .header {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 0.85rem 1rem; margin-bottom: 2rem;
+      background: rgba(18, 16, 24, 0.72);
+      backdrop-filter: blur(20px) saturate(160%);
+      -webkit-backdrop-filter: blur(20px) saturate(160%);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      position: sticky; top: 1rem; z-index: 50;
+    }
+    .brand { display: flex; align-items: center; gap: 0.7rem; text-decoration: none; }
+    .brand-avatar {
+      width: 40px; height: 40px; border-radius: 50%; object-fit: cover;
+      border: 2px solid var(--accent-strong);
+      box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.15);
+      transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease);
+    }
+    .brand:hover .brand-avatar {
+      transform: scale(1.08);
+      box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.25);
+    }
+    .brand-name {
+      font-family: var(--font-display); font-size: 1.3rem; font-weight: 700;
+      letter-spacing: -0.025em;
+      background: linear-gradient(135deg, #d8c7ff, #8b5cf6 55%, #f472b6);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+
+    .header-actions { display: flex; gap: 0.5rem; align-items: center; }
+
+    /* ---------- HAMBURGER (improved) ---------- */
+    .hamburger {
+      width: 46px; height: 46px; border-radius: 14px;
+      border: 1px solid var(--border); background: var(--bg-card);
+      cursor: pointer; display: flex; align-items: center; justify-content: center;
+      transition: background 0.25s var(--ease), border-color 0.25s var(--ease), transform 0.2s var(--ease);
+      position: relative; overflow: hidden;
+    }
+    .hamburger:hover { background: var(--bg-hover); border-color: var(--accent-strong); }
+    .hamburger:active { transform: scale(0.95); }
+    .hamburger-box {
+      width: 22px; height: 16px; position: relative;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .hamburger-line {
+      width: 100%; height: 2px; background: var(--text); border-radius: 2px;
+      transition: transform 0.4s var(--ease-out), opacity 0.25s var(--ease), background 0.25s var(--ease);
+      transform-origin: center;
+    }
+    .hamburger.open .hamburger-line:nth-child(1) {
+      transform: translateY(7px) rotate(45deg); background: var(--accent);
+    }
+    .hamburger.open .hamburger-line:nth-child(2) {
+      opacity: 0; transform: scaleX(0);
+    }
+    .hamburger.open .hamburger-line:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg); background: var(--accent);
+    }
+
+    /* ---------- DRAWER NAVIGATOR ---------- */
+    .drawer-backdrop {
+      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
+      opacity: 0; pointer-events: none; transition: opacity 0.3s var(--ease);
+      z-index: 98;
+    }
+    .drawer-backdrop.open { opacity: 1; pointer-events: auto; }
+
+    .drawer {
+      position: fixed; top: 0; right: 0; bottom: 0;
+      width: min(460px, 92vw);
+      background: var(--bg-elev);
+      border-left: 1px solid var(--border-soft);
+      box-shadow: var(--shadow-drawer);
+      transform: translateX(100%);
+      transition: transform 0.45s var(--ease-out);
+      z-index: 99;
+      display: flex; flex-direction: column;
+    }
+    .drawer.open { transform: translateX(0); }
+
+    .drawer-header {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.25rem 1.5rem;
+      border-bottom: 1px solid var(--border-soft);
+      flex-shrink: 0;
+    }
+    .drawer-title {
+      display: flex; align-items: center; gap: 0.6rem;
+      font-family: var(--font-display); font-size: 1rem; font-weight: 600;
+      text-transform: uppercase; letter-spacing: 0.1em;
+      color: var(--text);
+    }
+    .drawer-title .dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--accent); box-shadow: 0 0 12px var(--accent-glow);
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(0.85); }
+    }
+    .drawer-close {
+      width: 36px; height: 36px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--bg-card);
+      color: var(--text-muted); cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: all 0.2s var(--ease);
+    }
+    .drawer-close:hover { background: var(--bg-hover); color: var(--text); border-color: var(--accent-strong); }
+
+    .drawer-body {
+      flex: 1; overflow-y: auto; padding: 1.25rem 1.5rem 1.5rem;
+      scrollbar-width: thin; scrollbar-color: var(--border) transparent;
+    }
+    .drawer-body::-webkit-scrollbar { width: 8px; }
+    .drawer-body::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+    .drawer-body::-webkit-scrollbar-thumb:hover { background: var(--accent-strong); }
+
+    /* FREE banner inside drawer */
+    .free-banner {
+      display: flex; align-items: center; gap: 0.7rem;
+      background: linear-gradient(135deg, rgba(52, 211, 153, 0.12), rgba(139, 92, 246, 0.08));
+      border: 1px solid rgba(52, 211, 153, 0.3);
+      border-radius: var(--radius-md);
+      padding: 0.9rem 1rem;
+      margin-bottom: 1.1rem;
+    }
+    .free-banner i {
+      font-size: 1.1rem; color: var(--green); flex-shrink: 0;
+    }
+    .free-banner-text { font-size: 0.82rem; color: var(--text); line-height: 1.4; }
+    .free-banner-text strong { color: var(--green); }
+
+    /* Search */
+    .search-wrap { position: relative; margin-bottom: 0.9rem; }
+    .search-wrap i {
+      position: absolute; left: 1rem; top: 50%; transform: translateY(-50%);
+      color: var(--text-dim); font-size: 0.85rem; pointer-events: none;
+    }
+    .search-input {
+      width: 100%; padding: 0.8rem 1rem 0.8rem 2.5rem;
+      background: var(--bg-card); border: 1px solid var(--border-soft);
+      border-radius: var(--radius-sm); color: var(--text);
+      font-family: var(--font-body); font-size: 0.9rem;
+      transition: border-color 0.25s var(--ease), background 0.25s var(--ease);
+    }
+    .search-input::placeholder { color: var(--text-dim); }
+    .search-input:focus { outline: none; border-color: var(--accent-strong); background: var(--bg-hover); }
+
+    /* Filters */
+    .filter-group {
+      display: flex; gap: 0.4rem; flex-wrap: wrap; align-items: center;
+      margin-bottom: 0.7rem;
+    }
+    .filter-label {
+      font-family: var(--font-mono); font-size: 0.65rem; color: var(--text-dim);
+      text-transform: uppercase; letter-spacing: 0.1em; margin-right: 0.2rem;
+    }
+    .filter-chip {
+      font-family: var(--font-body); font-size: 0.75rem; font-weight: 500;
+      color: var(--text-muted); background: var(--bg-card);
+      border: 1px solid var(--border-soft); border-radius: 40px;
+      padding: 0.32rem 0.85rem; cursor: pointer;
+      transition: all 0.2s var(--ease);
+    }
+    .filter-chip:hover { border-color: var(--accent-strong); color: var(--text); }
+    .filter-chip.active {
+      background: rgba(139, 92, 246, 0.18);
+      border-color: var(--accent-strong); color: var(--accent);
+    }
+
+    .result-count {
+      font-family: var(--font-mono); font-size: 0.7rem; color: var(--text-dim);
+      margin: 0.9rem 0 0.7rem;
+    }
+
+    /* Tab cards (in drawer) */
+    .tab-list { display: flex; flex-direction: column; gap: 0.7rem; }
+    .tab-card {
+      background: var(--bg-card); padding: 1rem 1.1rem;
+      border-radius: var(--radius-md); border: 1px solid var(--border-soft);
+      cursor: pointer;
+      transition: transform 0.2s var(--ease), border-color 0.2s var(--ease), background 0.2s var(--ease);
+      position: relative; overflow: hidden;
+    }
+    .tab-card::before {
+      content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px;
+      background: linear-gradient(180deg, var(--accent), var(--pink));
+      transform: scaleY(0); transform-origin: top; transition: transform 0.3s var(--ease);
+    }
+    .tab-card:hover { background: var(--bg-hover); border-color: var(--border); transform: translateX(-3px); }
+    .tab-card:hover::before { transform: scaleY(1); }
+    .tab-title-row {
+      display: flex; justify-content: space-between; align-items: start; gap: 0.5rem;
+      margin-bottom: 0.5rem;
+    }
+    .tab-title {
+      font-family: var(--font-display); font-weight: 600; font-size: 0.95rem;
+      color: var(--text); line-height: 1.3;
+    }
+    .tab-desc {
+      font-size: 0.82rem; color: var(--text-muted); line-height: 1.45;
+      margin-bottom: 0.65rem;
+    }
+    .tab-meta { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+    .tab-meta span {
+      font-family: var(--font-mono); font-size: 0.65rem; color: var(--accent);
+      background: rgba(139, 92, 246, 0.1); padding: 0.18rem 0.5rem;
+      border-radius: 40px; border: 1px solid rgba(139, 92, 246, 0.2);
+    }
+    .tab-meta .capo-tag {
+      color: var(--pink); background: rgba(244, 114, 182, 0.1);
+      border-color: rgba(244, 114, 182, 0.25);
+    }
+    .status-badge {
+      font-family: var(--font-mono); font-size: 0.6rem; font-weight: 600;
+      padding: 0.15rem 0.5rem; border-radius: 40px; text-transform: uppercase;
+      letter-spacing: 0.05em; white-space: nowrap; flex-shrink: 0;
+    }
+    .status-learning { color: var(--yellow); background: rgba(251, 191, 36, 0.12); border: 1px solid rgba(251, 191, 36, 0.3); }
+    .status-completed { color: var(--green); background: rgba(52, 211, 153, 0.12); border: 1px solid rgba(52, 211, 153, 0.3); }
+    .status-paused { color: var(--gray); background: rgba(107, 114, 128, 0.12); border: 1px solid rgba(107, 114, 128, 0.3); }
+
+    .empty-state {
+      text-align: center; padding: 2.5rem 1rem;
+      color: var(--text-muted); font-size: 0.88rem;
+    }
+    .empty-state i { font-size: 2rem; color: var(--text-dim); margin-bottom: 0.8rem; display: block; }
+
+    /* ---------- HERO ---------- */
+    .hero { text-align: center; padding: 3rem 1rem 2rem; animation: fadeUp 0.8s var(--ease) both; }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .hero-avatar {
+      width: 120px; height: 120px; border-radius: 50%; object-fit: cover;
+      margin: 0 auto 1.5rem; border: 3px solid var(--accent-strong);
+      box-shadow: 0 0 0 6px rgba(139, 92, 246, 0.12), 0 20px 40px -10px rgba(139, 92, 246, 0.5);
+      display: block; animation: float 6s ease-in-out infinite;
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.1rem, 5vw, 3.1rem);
+      font-weight: 700; letter-spacing: -0.03em; line-height: 1.1;
+      margin-bottom: 1rem;
+    }
+    .hero h1 span {
+      background: linear-gradient(135deg, #d8c7ff 0%, #8b5cf6 50%, #f472b6 100%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .hero p {
+      color: var(--text-muted); font-size: 1.05rem; max-width: 520px;
+      margin: 0 auto 2rem; line-height: 1.6;
+    }
+    .hero-actions { display: flex; gap: 0.7rem; justify-content: center; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.85rem 1.6rem; border-radius: 40px;
+      font-family: var(--font-display); font-weight: 600; font-size: 0.9rem;
+      text-decoration: none; border: none; cursor: pointer;
+      transition: transform 0.2s var(--ease), box-shadow 0.3s var(--ease), background 0.25s var(--ease);
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent-strong), #7c3aed);
+      color: white; box-shadow: 0 10px 25px -8px var(--accent-glow);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 15px 35px -8px rgba(139, 92, 246, 0.55); }
+    .btn-ghost {
+      background: transparent; color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
+    .btn-ghost:hover { background: var(--bg-card); color: var(--text); border-color: var(--accent-strong); }
+
+    /* Free banner (hero) */
+    .free-banner-hero {
+      display: inline-flex; align-items: center; gap: 0.6rem;
+      background: linear-gradient(135deg, rgba(52, 211, 153, 0.1), rgba(139, 92, 246, 0.06));
+      border: 1px solid rgba(52, 211, 153, 0.25);
+      border-radius: 40px; padding: 0.55rem 1.1rem;
+      margin-bottom: 1.5rem;
+      font-size: 0.82rem; color: var(--text);
+    }
+    .free-banner-hero i { color: var(--green); font-size: 0.9rem; }
+    .free-banner-hero strong { color: var(--green); font-weight: 600; }
+
+    /* ---------- FEATURES ---------- */
+    .features {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem; margin-top: 2.5rem;
+      animation: fadeUp 0.9s var(--ease) 0.15s both;
+    }
+    .feature {
+      background: var(--bg-elev); border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md); padding: 1.4rem 1.2rem;
+      transition: transform 0.25s var(--ease), border-color 0.25s var(--ease), box-shadow 0.25s var(--ease);
+      text-decoration: none; color: inherit; display: block;
+    }
+    .feature:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent-strong);
+      box-shadow: 0 12px 30px -12px rgba(139, 92, 246, 0.4);
+    }
+    .feature-icon {
+      width: 42px; height: 42px; border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent-strong), #7c3aed);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem; color: white; margin-bottom: 0.9rem;
+      box-shadow: 0 8px 18px -6px var(--accent-glow);
+    }
+    .feature h3 { font-family: var(--font-display); font-size: 0.95rem; margin-bottom: 0.35rem; }
+    .feature p { font-size: 0.83rem; color: var(--text-muted); line-height: 1.5; }
+
+    @media (max-width: 640px) {
+      .app { padding: 1rem 0.9rem 2rem; }
+      .header { padding: 0.7rem 0.9rem; }
+      .brand-name { font-size: 1.1rem; }
+      .hero { padding: 2rem 0.5rem 1.5rem; }
+      .hero-avatar { width: 96px; height: 96px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <a href="/" class="brand">
+        <img src="https://i.imgur.com/695iFtA.jpeg" alt="Chris avatar" class="brand-avatar" id="brandAvatar" />
+        <span class="brand-name">chrisfingerstyle</span>
+      </a>
+      <div class="header-actions">
+        <button class="hamburger" id="hamburger" aria-label="Open tabs navigator" aria-expanded="false">
+          <div class="hamburger-box">
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+          </div>
+        </button>
+      </div>
+    </header>
+
+    <!-- Drawer backdrop -->
+    <div class="drawer-backdrop" id="drawerBackdrop"></div>
+
+    <!-- Drawer navigator -->
+    <aside class="drawer" id="drawer" aria-hidden="true">
+      <div class="drawer-header">
+        <div class="drawer-title">
+          <span class="dot"></span>
+          Available Tabs
+        </div>
+        <button class="drawer-close" id="drawerClose" aria-label="Close navigator">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <div class="drawer-body">
+        <div class="free-banner">
+          <i class="fas fa-gift"></i>
+          <div class="free-banner-text">
+            <strong>All tabs are FREE!</strong> — no login, no payment. Just click and learn. 🎸
+          </div>
+        </div>
+
+        <div class="search-wrap">
+          <i class="fas fa-search"></i>
+          <input type="search" id="tabSearch" class="search-input" placeholder="Search tabs by title or description…" autocomplete="off" />
+        </div>
+
+        <div class="filter-group">
+          <span class="filter-label">Tuning</span>
+          <button class="filter-chip active" data-filter="tuning" data-value="all">All</button>
+          <button class="filter-chip" data-filter="tuning" data-value="standard">Standard</button>
+          <button class="filter-chip" data-filter="tuning" data-value="drop-d">Drop D</button>
+          <button class="filter-chip" data-filter="tuning" data-value="dadgad">DADGAD</button>
+          <button class="filter-chip" data-filter="tuning" data-value="open-g">Open G</button>
+        </div>
+        <div class="filter-group">
+          <span class="filter-label">Status</span>
+          <button class="filter-chip active" data-filter="status" data-value="all">All</button>
+          <button class="filter-chip" data-filter="status" data-value="learning">Learning</button>
+          <button class="filter-chip" data-filter="status" data-value="completed">Completed</button>
+          <button class="filter-chip" data-filter="status" data-value="paused">Paused</button>
+        </div>
+
+        <div class="result-count" id="resultCount"></div>
+        <div class="tab-list" id="tabList">
+          <div class="empty-state"><i class="fas fa-spinner fa-spin"></i>Loading tabs…</div>
+        </div>
+      </div>
+    </aside>
+
+    <section class="hero">
+      <img src="https://i.imgur.com/695iFtA.jpeg" alt="Chris" class="hero-avatar" id="heroAvatar" />
+      <div class="free-banner-hero">
+        <i class="fas fa-gift"></i>
+        <span><strong>All tablatures are FREE</strong> — no signup, no payment</span>
+      </div>
+      <h1>Hey, I'm <span>Chris</span></h1>
+      <p>Beginner fingerstyle guitarist documenting my journey — one pluck, one tab, one lesson at a time.</p>
+      <div class="hero-actions">
+        <a href="/dashboard" class="btn btn-primary"><i class="fas fa-user"></i> About Me</a>
+        <a href="/tuner" class="btn btn-ghost"><i class="fas fa-microphone"></i> Live Tuner</a>
+      </div>
+    </section>
+
+    <section class="features">
+      <div class="feature">
+        <div class="feature-icon"><i class="fas fa-guitar"></i></div>
+        <h3>Fingerstyle</h3>
+        <p>Learning the art of plucking melody and bass together.</p>
+      </div>
+      <a href="/tuner" class="feature">
+        <div class="feature-icon"><i class="fas fa-microphone"></i></div>
+        <h3>Live Mic Tuner</h3>
+        <p>Pluck a string — real-time pitch detection through your phone's mic.</p>
+      </a>
+      <a href="/dashboard" class="feature">
+        <div class="feature-icon"><i class="fas fa-seedling"></i></div>
+        <h3>Beginner Journey</h3>
+        <p>Honest progress log, no shortcuts — still learning daily.</p>
+      </a>
+    </section>
+  </div>
+
+  <script>
+    const hamburger = document.getElementById('hamburger');
+    const drawer = document.getElementById('drawer');
+    const drawerBackdrop = document.getElementById('drawerBackdrop');
+    const drawerClose = document.getElementById('drawerClose');
+    const tabList = document.getElementById('tabList');
+    const tabSearch = document.getElementById('tabSearch');
+    const resultCount = document.getElementById('resultCount');
+
+    const state = { q: '', tuning: 'all', status: 'all' };
+
+    function openDrawer() {
+      drawer.classList.add('open');
+      drawerBackdrop.classList.add('open');
+      hamburger.classList.add('open');
+      hamburger.setAttribute('aria-expanded', 'true');
+      drawer.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+      setTimeout(() => tabSearch.focus(), 300);
+    }
+    function closeDrawer() {
+      drawer.classList.remove('open');
+      drawerBackdrop.classList.remove('open');
+      hamburger.classList.remove('open');
+      hamburger.setAttribute('aria-expanded', 'false');
+      drawer.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+    }
+
+    hamburger.addEventListener('click', () => {
+      if (drawer.classList.contains('open')) closeDrawer();
+      else openDrawer();
+    });
+    drawerBackdrop.addEventListener('click', closeDrawer);
+    drawerClose.addEventListener('click', closeDrawer);
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && drawer.classList.contains('open')) closeDrawer();
+    });
+
+    document.querySelectorAll('.filter-chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        const { filter, value } = chip.dataset;
+        document.querySelectorAll(`.filter-chip[data-filter="${filter}"]`)
+          .forEach(c => c.classList.remove('active'));
+        chip.classList.add('active');
+        state[filter] = value;
+        loadTabs();
+      });
+    });
+
+    let searchTimer;
+    tabSearch.addEventListener('input', () => {
+      clearTimeout(searchTimer);
+      searchTimer = setTimeout(() => { state.q = tabSearch.value.trim(); loadTabs(); }, 200);
+    });
+
+    function renderTabs(tabs, total) {
+      tabList.innerHTML = '';
+      if (!tabs.length) {
+        tabList.innerHTML = '<div class="empty-state"><i class="fas fa-search"></i>No tabs match your filters.</div>';
+        resultCount.textContent = `0 of ${total} tabs`;
+        return;
+      }
+      resultCount.textContent = `Showing ${tabs.length} of ${total} tabs`;
+      tabs.forEach(tab => {
+        const card = document.createElement('div');
+        card.className = 'tab-card';
+        const capoTag = tab.capo > 0 ? `<span class="capo-tag">Capo ${tab.capo}</span>` : '';
+        card.innerHTML = `
+          <div class="tab-title-row">
+            <div class="tab-title">${tab.title}</div>
+            <span class="status-badge status-${tab.status}">${tab.status}</span>
+          </div>
+          <div class="tab-desc">${tab.description || ''}</div>
+          <div class="tab-meta">
+            <span>${tab.tuning}</span>${capoTag}<span>${tab.difficulty}</span>
+          </div>
+        `;
+        card.addEventListener('click', () => window.open(tab.driveUrl, '_blank'));
+        tabList.appendChild(card);
+      });
+    }
+
+    function loadTabs() {
+      const params = new URLSearchParams();
+      if (state.q) params.set('q', state.q);
+      if (state.tuning !== 'all') params.set('tuning', state.tuning);
+      if (state.status !== 'all') params.set('status', state.status);
+      tabList.innerHTML = '<div class="empty-state"><i class="fas fa-spinner fa-spin"></i>Loading tabs…</div>';
+      fetch(`/api/tabs?${params}`)
+        .then(r => r.json())
+        .then(d => renderTabs(d.tabs, d.total))
+        .catch(() => {
+          tabList.innerHTML = '<div class="empty-state"><i class="fas fa-exclamation-triangle"></i>Could not load tabs.</div>';
+        });
+    }
+
+    fetch('/api/profile').then(r => r.json()).then(p => {
+      if (p.avatar) {
+        document.getElementById('brandAvatar').src = p.avatar;
+        document.getElementById('heroAvatar').src = p.avatar;
+      }
+    }).catch(() => {});
+
+    loadTabs();
+  </script>
+</body>
+</html>
