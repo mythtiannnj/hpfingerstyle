@@ -50,7 +50,7 @@
     }
     .app { max-width: 1120px; margin: 0 auto; padding: 1.25rem 1.5rem 3rem; width: 100%; }
 
-    /* ---------- HEADER ---------- */
+    /* HEADER */
     .header {
       display: flex; justify-content: space-between; align-items: center;
       padding: 0.85rem 1rem; margin-bottom: 2rem;
@@ -78,10 +78,9 @@
       background: linear-gradient(135deg, #d8c7ff, #8b5cf6 55%, #f472b6);
       -webkit-background-clip: text; background-clip: text; color: transparent;
     }
-
     .header-actions { display: flex; gap: 0.5rem; align-items: center; }
 
-    /* ---------- HAMBURGER (improved) ---------- */
+    /* HAMBURGER */
     .hamburger {
       width: 46px; height: 46px; border-radius: 14px;
       border: 1px solid var(--border); background: var(--bg-card);
@@ -110,7 +109,7 @@
       transform: translateY(-7px) rotate(-45deg); background: var(--accent);
     }
 
-    /* ---------- DRAWER NAVIGATOR ---------- */
+    /* DRAWER */
     .drawer-backdrop {
       position: fixed; inset: 0; background: rgba(0, 0, 0, 0.6);
       backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
@@ -170,7 +169,6 @@
     .drawer-body::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
     .drawer-body::-webkit-scrollbar-thumb:hover { background: var(--accent-strong); }
 
-    /* FREE banner inside drawer */
     .free-banner {
       display: flex; align-items: center; gap: 0.7rem;
       background: linear-gradient(135deg, rgba(52, 211, 153, 0.12), rgba(139, 92, 246, 0.08));
@@ -179,13 +177,10 @@
       padding: 0.9rem 1rem;
       margin-bottom: 1.1rem;
     }
-    .free-banner i {
-      font-size: 1.1rem; color: var(--green); flex-shrink: 0;
-    }
+    .free-banner i { font-size: 1.1rem; color: var(--green); flex-shrink: 0; }
     .free-banner-text { font-size: 0.82rem; color: var(--text); line-height: 1.4; }
     .free-banner-text strong { color: var(--green); }
 
-    /* Search */
     .search-wrap { position: relative; margin-bottom: 0.9rem; }
     .search-wrap i {
       position: absolute; left: 1rem; top: 50%; transform: translateY(-50%);
@@ -201,7 +196,6 @@
     .search-input::placeholder { color: var(--text-dim); }
     .search-input:focus { outline: none; border-color: var(--accent-strong); background: var(--bg-hover); }
 
-    /* Filters */
     .filter-group {
       display: flex; gap: 0.4rem; flex-wrap: wrap; align-items: center;
       margin-bottom: 0.7rem;
@@ -228,7 +222,6 @@
       margin: 0.9rem 0 0.7rem;
     }
 
-    /* Tab cards (in drawer) */
     .tab-list { display: flex; flex-direction: column; gap: 0.7rem; }
     .tab-card {
       background: var(--bg-card); padding: 1rem 1.1rem;
@@ -281,7 +274,7 @@
     }
     .empty-state i { font-size: 2rem; color: var(--text-dim); margin-bottom: 0.8rem; display: block; }
 
-    /* ---------- HERO ---------- */
+    /* HERO */
     .hero { text-align: center; padding: 3rem 1rem 2rem; animation: fadeUp 0.8s var(--ease) both; }
     @keyframes fadeUp {
       from { opacity: 0; transform: translateY(20px); }
@@ -330,7 +323,6 @@
     }
     .btn-ghost:hover { background: var(--bg-card); color: var(--text); border-color: var(--accent-strong); }
 
-    /* Free banner (hero) */
     .free-banner-hero {
       display: inline-flex; align-items: center; gap: 0.6rem;
       background: linear-gradient(135deg, rgba(52, 211, 153, 0.1), rgba(139, 92, 246, 0.06));
@@ -342,7 +334,7 @@
     .free-banner-hero i { color: var(--green); font-size: 0.9rem; }
     .free-banner-hero strong { color: var(--green); font-weight: 600; }
 
-    /* ---------- FEATURES ---------- */
+    /* FEATURES */
     .features {
       display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 1rem; margin-top: 2.5rem;
@@ -396,10 +388,8 @@
       </div>
     </header>
 
-    <!-- Drawer backdrop -->
     <div class="drawer-backdrop" id="drawerBackdrop"></div>
 
-    <!-- Drawer navigator -->
     <aside class="drawer" id="drawer" aria-hidden="true">
       <div class="drawer-header">
         <div class="drawer-title">
@@ -456,7 +446,7 @@
       <p>Beginner fingerstyle guitarist documenting my journey — one pluck, one tab, one lesson at a time.</p>
       <div class="hero-actions">
         <a href="/dashboard" class="btn btn-primary"><i class="fas fa-user"></i> About Me</a>
-        <a href="/tuner" class="btn btn-ghost"><i class="fas fa-microphone"></i> Live Tuner</a>
+        <button class="btn btn-ghost" onclick="openDrawer()"><i class="fas fa-guitar"></i> Browse Tabs</button>
       </div>
     </section>
 
@@ -466,11 +456,11 @@
         <h3>Fingerstyle</h3>
         <p>Learning the art of plucking melody and bass together.</p>
       </div>
-      <a href="/tuner" class="feature">
-        <div class="feature-icon"><i class="fas fa-microphone"></i></div>
-        <h3>Live Mic Tuner</h3>
-        <p>Pluck a string — real-time pitch detection through your phone's mic.</p>
-      </a>
+      <div class="feature">
+        <div class="feature-icon"><i class="fas fa-gift"></i></div>
+        <h3>Free Tabs</h3>
+        <p>Every tablature is free — no login, no payment, no catch.</p>
+      </div>
       <a href="/dashboard" class="feature">
         <div class="feature-icon"><i class="fas fa-seedling"></i></div>
         <h3>Beginner Journey</h3>
