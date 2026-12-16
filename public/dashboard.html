@@ -7,37 +7,123 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <script>
+    (function() {
+      const saved = localStorage.getItem('chrisfingerstyle.theme');
+      const prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+      const theme = saved || (prefersLight ? 'light' : 'dark');
+      document.documentElement.dataset.theme = theme;
+    })();
+  </script>
   <style>
     :root {
       --bg: #0a0910; --bg-elev: #121018; --bg-card: #191621; --bg-hover: #221d2d;
       --border: #2a2435; --border-soft: #1e1a27;
       --text: #f4f1f8; --text-muted: #a89eb8; --text-dim: #6b627c;
       --accent: #b794f6; --accent-strong: #8b5cf6; --accent-glow: rgba(139,92,246,0.35);
-      --green: #34d399; --pink: #f472b6;
+      --green: #34d399; --yellow: #fbbf24; --pink: #f472b6;
+      --overlay: rgba(10, 9, 16, 0.92);
       --radius-sm: 12px; --radius-md: 20px; --radius-lg: 28px;
       --shadow-lg: 0 24px 60px -20px rgba(0,0,0,0.8);
       --font-display: 'Space Grotesk', 'Inter', sans-serif;
       --font-body: 'Inter', system-ui, sans-serif;
       --font-mono: 'JetBrains Mono', monospace;
+      --ease: cubic-bezier(0.4, 0, 0.2, 1);
     }
-    * { margin: 0; padding: 0; box-sizing: border-box; }
+    [data-theme="light"] {
+      --bg: #f7f5fb; --bg-elev: #ffffff; --bg-card: #fbfaff; --bg-hover: #efeaf9;
+      --border: #d8d0e6; --border-soft: #e8e2f2;
+      --text: #1c1628; --text-muted: #5b5068; --text-dim: #958aa6;
+      --accent: #7c3aed; --accent-strong: #7c3aed; --accent-glow: rgba(124,58,237,0.25);
+      --overlay: rgba(247, 245, 251, 0.94);
+      --shadow-lg: 0 24px 60px -20px rgba(124,58,237,0.18);
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body { overflow-x: hidden; }
     body {
       background: var(--bg); color: var(--text); font-family: var(--font-body);
       -webkit-font-smoothing: antialiased; min-height: 100vh;
+      transition: background 0.3s var(--ease), color 0.3s var(--ease);
       background-image:
         radial-gradient(900px 500px at 0% -10%, rgba(139,92,246,0.12), transparent 60%),
         radial-gradient(700px 400px at 100% 5%, rgba(244,114,182,0.07), transparent 55%);
     }
+    [data-theme="light"] body {
+      background-image:
+        radial-gradient(900px 500px at 0% -10%, rgba(139,92,246,0.10), transparent 60%),
+        radial-gradient(700px 400px at 100% 5%, rgba(244,114,182,0.06), transparent 55%);
+    }
     .app { max-width: 1000px; margin: 0 auto; padding: 1.25rem 1.5rem 3rem; }
 
+    /* ===== GATE ===== */
+    .gate {
+      position: fixed; inset: 0; z-index: 999;
+      background: var(--overlay);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      display: flex; align-items: center; justify-content: center;
+      padding: 1.5rem;
+      transition: opacity 0.4s var(--ease), visibility 0.4s var(--ease);
+    }
+    .gate.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+    .gate-card {
+      background: var(--bg-elev); border: 1px solid var(--border);
+      border-radius: var(--radius-lg); padding: 2rem 1.8rem;
+      max-width: 460px; width: 100%;
+      box-shadow: var(--shadow-lg); text-align: center;
+      animation: gateIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+    @keyframes gateIn {
+      from { opacity: 0; transform: translateY(20px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .gate-avatar {
+      width: 72px; height: 72px; border-radius: 50%; object-fit: cover;
+      border: 2px solid var(--accent-strong);
+      box-shadow: 0 0 0 4px rgba(139,92,246,0.15);
+      margin-bottom: 1rem;
+    }
+    .gate h2 {
+      font-family: var(--font-display); font-size: 1.3rem; font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+    .gate p {
+      color: var(--text-muted); font-size: 0.88rem; line-height: 1.55;
+      margin-bottom: 1.4rem;
+    }
+    .gate-actions { display: flex; flex-direction: column; gap: 0.6rem; }
+    .gate-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+      padding: 0.85rem 1.5rem; border-radius: 40px; border: none;
+      font-family: var(--font-display); font-weight: 600; font-size: 0.9rem;
+      cursor: pointer; text-decoration: none; width: 100%;
+      transition: all 0.2s var(--ease);
+    }
+    .gate-btn.primary {
+      background: linear-gradient(135deg, var(--accent-strong), #7c3aed);
+      color: white; box-shadow: 0 10px 25px -8px var(--accent-glow);
+    }
+    .gate-btn.primary:hover { transform: translateY(-2px); }
+    .gate-btn.ghost {
+      background: transparent; color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
+    .gate-btn.ghost:hover { background: var(--bg-card); color: var(--text); border-color: var(--accent-strong); }
+
+    .main-content { opacity: 0; transition: opacity 0.5s var(--ease); }
+    .main-content.revealed { opacity: 1; }
+
+    /* ===== HEADER ===== */
     .header {
       display: flex; justify-content: space-between; align-items: center;
       padding: 0.85rem 1rem; margin-bottom: 2rem;
-      background: rgba(18,16,24,0.72); backdrop-filter: blur(20px) saturate(160%);
+      background: rgba(18,16,24,0.72);
+      backdrop-filter: blur(20px) saturate(160%);
       -webkit-backdrop-filter: blur(20px) saturate(160%);
-      border: 1px solid var(--border-soft); border-radius: var(--radius-lg);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
       position: sticky; top: 1rem; z-index: 50;
     }
+    [data-theme="light"] .header { background: rgba(255,255,255,0.72); }
     .brand { display: flex; align-items: center; gap: 0.7rem; text-decoration: none; }
     .brand-avatar {
       width: 40px; height: 40px; border-radius: 50%; object-fit: cover;
@@ -50,12 +136,33 @@
       background: linear-gradient(135deg,#d8c7ff,#8b5cf6 55%,#f472b6);
       -webkit-background-clip: text; background-clip: text; color: transparent;
     }
+    [data-theme="light"] .brand-name {
+      background: linear-gradient(135deg,#7c3aed,#8b5cf6 55%,#ec4899);
+      -webkit-background-clip: text; background-clip: text;
+    }
+    .header-actions { display: flex; gap: 0.5rem; align-items: center; }
+    .theme-btn {
+      width: 46px; height: 46px; border-radius: 14px;
+      border: 1px solid var(--border); background: var(--bg-card);
+      cursor: pointer; display: flex; align-items: center; justify-content: center;
+      color: var(--text-muted); font-size: 1rem; position: relative; overflow: hidden;
+      transition: all 0.25s var(--ease);
+    }
+    .theme-btn:hover { background: var(--bg-hover); border-color: var(--accent-strong); color: var(--accent); }
+    .theme-btn .icon-sun, .theme-btn .icon-moon {
+      position: absolute;
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s var(--ease);
+    }
+    .theme-btn .icon-sun { opacity: 0; transform: rotate(-90deg) scale(0.5); }
+    .theme-btn .icon-moon { opacity: 1; transform: rotate(0) scale(1); }
+    [data-theme="light"] .theme-btn .icon-sun { opacity: 1; transform: rotate(0) scale(1); }
+    [data-theme="light"] .theme-btn .icon-moon { opacity: 0; transform: rotate(90deg) scale(0.5); }
     .icon-btn {
       width: 44px; height: 44px; border-radius: 12px;
       border: 1px solid var(--border); background: var(--bg-card);
       cursor: pointer; display: flex; align-items: center; justify-content: center;
       color: var(--text-muted); font-size: 0.95rem; text-decoration: none;
-      transition: all 0.25s;
+      transition: all 0.25s var(--ease);
     }
     .icon-btn:hover { background: var(--bg-hover); border-color: var(--accent-strong); color: var(--accent); }
 
@@ -82,7 +189,39 @@
     .profile-info .tagline { color: var(--text-muted); font-size: 0.93rem; }
     .divider { height: 1px; background: var(--border-soft); margin: 2rem 0; }
 
-    .about-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 2rem; }
+    /* ===== STATS GRID ===== */
+    .stats-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 0.8rem; margin-bottom: 2rem;
+    }
+    .stat {
+      background: var(--bg-card); border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md); padding: 1.1rem 1rem;
+      text-align: center; position: relative; overflow: hidden;
+      transition: transform 0.2s var(--ease), border-color 0.2s var(--ease);
+    }
+    .stat:hover { transform: translateY(-2px); border-color: var(--accent-strong); }
+    .stat-icon {
+      width: 36px; height: 36px; border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 0.6rem; font-size: 0.9rem; color: white;
+    }
+    .stat-icon.purple { background: linear-gradient(135deg, var(--accent-strong), #7c3aed); }
+    .stat-icon.green { background: linear-gradient(135deg, #34d399, #10b981); }
+    .stat-icon.yellow { background: linear-gradient(135deg, #fbbf24, #f59e0b); }
+    .stat-icon.pink { background: linear-gradient(135deg, #f472b6, #ec4899); }
+    .stat-icon.gray { background: linear-gradient(135deg, #9ca3af, #6b7280); }
+    .stat-value {
+      font-family: var(--font-display); font-size: 1.6rem; font-weight: 700;
+      line-height: 1; margin-bottom: 0.3rem;
+    }
+    .stat-label {
+      font-family: var(--font-mono); font-size: 0.62rem;
+      text-transform: uppercase; letter-spacing: 0.1em;
+      color: var(--text-dim);
+    }
+
+    .about-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 2rem; margin-bottom: 2rem; }
     .about-text h2 {
       font-family: var(--font-display); font-size: 1.15rem; font-weight: 600; margin-bottom: 1rem;
     }
@@ -115,6 +254,10 @@
       -webkit-background-clip: text; background-clip: text; color: transparent;
       margin-bottom: 0.95rem;
     }
+    [data-theme="light"] .skill-value {
+      background: linear-gradient(135deg,#7c3aed,#8b5cf6 50%,#ec4899);
+      -webkit-background-clip: text; background-clip: text;
+    }
     .skill-bar {
       background: var(--border-soft); height: 8px; border-radius: 40px;
       overflow: hidden; margin-bottom: 0.6rem;
@@ -133,6 +276,52 @@
     }
     .skill-note i { color: var(--green); }
 
+    /* ===== PRACTICE LOG TIMELINE ===== */
+    .practice-log h2 {
+      font-family: var(--font-display); font-size: 1.15rem; font-weight: 600;
+      margin-bottom: 1.2rem; display: flex; align-items: center; gap: 0.5rem;
+    }
+    .practice-log h2 i { color: var(--accent); }
+
+    .timeline {
+      position: relative; padding-left: 1.6rem;
+    }
+    .timeline::before {
+      content: ''; position: absolute; left: 6px; top: 6px; bottom: 6px;
+      width: 2px;
+      background: linear-gradient(180deg, var(--accent), var(--pink), transparent);
+      border-radius: 2px;
+    }
+    .timeline-item {
+      position: relative; padding-bottom: 1.2rem;
+      animation: timelineIn 0.5s var(--ease) both;
+    }
+    .timeline-item:last-child { padding-bottom: 0; }
+    @keyframes timelineIn {
+      from { opacity: 0; transform: translateX(-10px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    .timeline-item::before {
+      content: ''; position: absolute; left: -1.6rem; top: 4px;
+      width: 14px; height: 14px; border-radius: 50%;
+      background: var(--bg-elev);
+      border: 2px solid var(--accent-strong);
+      box-shadow: 0 0 0 3px rgba(139,92,246,0.15);
+      z-index: 1;
+    }
+    .timeline-item:first-child::before {
+      background: var(--accent-strong);
+      box-shadow: 0 0 0 4px rgba(139,92,246,0.25), 0 0 16px var(--accent-glow);
+    }
+    .timeline-date {
+      font-family: var(--font-mono); font-size: 0.7rem;
+      color: var(--accent); margin-bottom: 0.2rem;
+      text-transform: uppercase; letter-spacing: 0.05em;
+    }
+    .timeline-note {
+      color: var(--text); font-size: 0.92rem; line-height: 1.5;
+    }
+
     .back-link {
       display: inline-flex; align-items: center; gap: 0.5rem;
       margin-top: 2.2rem; color: var(--accent); text-decoration: none;
@@ -146,17 +335,42 @@
       .profile-head { gap: 1rem; }
       .profile-avatar { width: 72px; height: 72px; }
       .profile-info h1 { font-size: 1.5rem; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
     }
   </style>
 </head>
 <body>
-  <div class="app">
+
+  <!-- PRIVACY GATE -->
+  <div class="gate" id="gate">
+    <div class="gate-card">
+      <img src="https://i.imgur.com/695iFtA.jpeg" alt="Chris" class="gate-avatar" />
+      <h2>Before you continue</h2>
+      <p>Please read the Privacy Policy first. This site stores only your "policy accepted" preference locally — no tracking, no accounts.</p>
+      <div class="gate-actions">
+        <a href="/privacy" class="gate-btn ghost" target="_blank" rel="noopener">
+          <i class="fas fa-file-shield"></i> Read Privacy Policy
+        </a>
+        <button class="gate-btn primary" id="acceptBtn">
+          <i class="fas fa-check"></i> I've read it — Proceed
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="app main-content" id="mainContent">
     <header class="header">
       <a href="/" class="brand">
         <img src="https://i.imgur.com/695iFtA.jpeg" alt="Chris avatar" class="brand-avatar" id="brandAvatar" />
         <span class="brand-name">chrisfingerstyle</span>
       </a>
-      <a href="/" class="icon-btn" title="Home" aria-label="Home"><i class="fas fa-home"></i></a>
+      <div class="header-actions">
+        <button class="theme-btn" id="themeBtn" aria-label="Toggle theme" title="Toggle theme">
+          <i class="fas fa-moon icon-moon"></i>
+          <i class="fas fa-sun icon-sun"></i>
+        </button>
+        <a href="/" class="icon-btn" title="Home" aria-label="Home"><i class="fas fa-home"></i></a>
+      </div>
     </header>
 
     <div class="dashboard-card">
@@ -166,6 +380,30 @@
           <h1>Chris</h1>
           <div class="handle">@chrisfingerstyle</div>
           <div class="tagline" id="profileBio">Beginner fingerstyle guitarist — still learning, one pluck at a time.</div>
+        </div>
+      </div>
+
+      <!-- STATS -->
+      <div class="stats-grid" id="statsGrid">
+        <div class="stat">
+          <div class="stat-icon purple"><i class="fas fa-file-alt"></i></div>
+          <div class="stat-value" id="statTotal">—</div>
+          <div class="stat-label">Tabs Shared</div>
+        </div>
+        <div class="stat">
+          <div class="stat-icon green"><i class="fas fa-check"></i></div>
+          <div class="stat-value" id="statCompleted">—</div>
+          <div class="stat-label">Completed</div>
+        </div>
+        <div class="stat">
+          <div class="stat-icon yellow"><i class="fas fa-spinner"></i></div>
+          <div class="stat-value" id="statLearning">—</div>
+          <div class="stat-label">Learning</div>
+        </div>
+        <div class="stat">
+          <div class="stat-icon pink"><i class="fas fa-guitar"></i></div>
+          <div class="stat-value" id="statTunings">—</div>
+          <div class="stat-label">Tunings</div>
         </div>
       </div>
 
@@ -179,7 +417,7 @@
             documenting my journey from first arpeggios to full arrangements.
           </p>
           <p>
-            I share the tablature I'm currently practicing — every tab in the navigator is one
+            I share the tablature I'm currently practicing — every tab is one
             I've personally played through (or am still struggling with 😅).
           </p>
           <p>
@@ -199,6 +437,16 @@
         </div>
       </div>
 
+      <div class="divider"></div>
+
+      <!-- PRACTICE LOG TIMELINE -->
+      <div class="practice-log">
+        <h2><i class="fas fa-book"></i> Practice Log</h2>
+        <div class="timeline" id="timeline">
+          <div class="empty-state"><i class="fas fa-spinner fa-spin"></i>Loading practice log…</div>
+        </div>
+      </div>
+
       <a href="/" class="back-link">
         <i class="fas fa-arrow-left"></i> Back to Home
       </a>
@@ -206,6 +454,31 @@
   </div>
 
   <script>
+    // ===== THEME =====
+    document.getElementById('themeBtn').addEventListener('click', () => {
+      const current = document.documentElement.dataset.theme;
+      const next = current === 'light' ? 'dark' : 'light';
+      document.documentElement.dataset.theme = next;
+      localStorage.setItem('chrisfingerstyle.theme', next);
+    });
+
+    // ===== PRIVACY GATE =====
+    const POLICY_KEY = 'chrisfingerstyle.policyAccepted';
+    const gate = document.getElementById('gate');
+    const mainContent = document.getElementById('mainContent');
+    function revealContent() {
+      gate.classList.add('hidden');
+      mainContent.classList.add('revealed');
+      document.body.style.overflow = '';
+    }
+    if (localStorage.getItem(POLICY_KEY) === 'true') revealContent();
+    else document.body.style.overflow = 'hidden';
+    document.getElementById('acceptBtn').addEventListener('click', () => {
+      localStorage.setItem(POLICY_KEY, 'true');
+      revealContent();
+    });
+
+    // ===== PROFILE =====
     fetch('/api/profile').then(r => r.json()).then(p => {
       if (p.avatar) {
         document.getElementById('brandAvatar').src = p.avatar;
@@ -213,6 +486,40 @@
       }
       if (p.bio) document.getElementById('profileBio').textContent = p.bio;
     }).catch(() => {});
+
+    // ===== STATS =====
+    fetch('/api/stats').then(r => r.json()).then(s => {
+      document.getElementById('statTotal').textContent = s.totalTabs;
+      document.getElementById('statCompleted').textContent = s.completed;
+      document.getElementById('statLearning').textContent = s.learning;
+      document.getElementById('statTunings').textContent = s.tunings;
+    }).catch(() => {});
+
+    // ===== PRACTICE LOG TIMELINE =====
+    fetch('/api/practice-log').then(r => r.json()).then(log => {
+      const timeline = document.getElementById('timeline');
+      if (!log.length) {
+        timeline.innerHTML = '<div class="empty-state"><i class="fas fa-book"></i>No practice log entries yet.</div>';
+        return;
+      }
+      timeline.innerHTML = '';
+      log.forEach((entry, i) => {
+        const item = document.createElement('div');
+        item.className = 'timeline-item';
+        item.style.animationDelay = (i * 0.08) + 's';
+        const date = new Date(entry.date).toLocaleDateString('en-US', {
+          year: 'numeric', month: 'short', day: 'numeric'
+        });
+        item.innerHTML = `
+          <div class="timeline-date">${date}</div>
+          <div class="timeline-note">${entry.note}</div>
+        `;
+        timeline.appendChild(item);
+      });
+    }).catch(() => {
+      document.getElementById('timeline').innerHTML =
+        '<div class="empty-state"><i class="fas fa-exclamation-triangle"></i>Could not load practice log.</div>';
+    });
   </script>
 </body>
 </html>
