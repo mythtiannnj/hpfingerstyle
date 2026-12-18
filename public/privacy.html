@@ -11,8 +11,7 @@
     (function() {
       const saved = localStorage.getItem('chrisfingerstyle.theme');
       const prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
-      const theme = saved || (prefersLight ? 'light' : 'dark');
-      document.documentElement.dataset.theme = theme;
+      document.documentElement.dataset.theme = saved || (prefersLight ? 'light' : 'dark');
     })();
   </script>
   <style>
@@ -57,8 +56,7 @@
       background: rgba(18,16,24,0.72);
       backdrop-filter: blur(20px) saturate(160%);
       -webkit-backdrop-filter: blur(20px) saturate(160%);
-      border: 1px solid var(--border-soft);
-      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-soft); border-radius: var(--radius-lg);
       position: sticky; top: 1rem; z-index: 50;
     }
     [data-theme="light"] .header { background: rgba(255,255,255,0.72); }
@@ -191,10 +189,11 @@
       </ul>
 
       <h2><i class="fas fa-cookie-bite"></i> Cookies & localStorage</h2>
-      <p>We use <strong>localStorage</strong> (not cookies) to remember:
-      whether you've accepted this Privacy Policy and your theme preference (dark/light).
-      This stays entirely in your browser and is never sent to any server.</p>
+      <p>We use <strong>localStorage</strong> (not cookies) to remember whether you've accepted this Privacy Policy and your theme preference (dark/light). This stays entirely in your browser and is never sent to any server.</p>
       <p>You can clear it anytime via Developer Tools → Application → Local Storage.</p>
+
+      <h2><i class="fas fa-network-wired"></i> IP address & battery display</h2>
+      <p>On the <strong>dashboard</strong>, we display your IP address (read from standard HTTP headers) and battery level (via the browser's Battery API) for informational purposes only. Neither is stored, logged, or shared with anyone.</p>
 
       <h2><i class="fas fa-external-link-alt"></i> Third-party services</h2>
       <p>This site links to external services:</p>
@@ -204,10 +203,9 @@
         <li><strong>Google Fonts</strong> — for typography loading.</li>
         <li><strong>Cloudflare CDN</strong> — for Font Awesome icons.</li>
       </ul>
-      <p>These services may receive your IP address and browser information as part of standard web requests.</p>
 
       <h2><i class="fas fa-lock"></i> Security</h2>
-      <p>This site is served over <strong>HTTPS</strong> and includes security headers: <code>X-Content-Type-Options</code>, <code>X-Frame-Options</code>, <code>X-XSS-Protection</code>, <code>Referrer-Policy</code>, and <code>Permissions-Policy</code> (disables camera, microphone, geolocation).</p>
+      <p>This site is served over <strong>HTTPS</strong> and includes security headers: <code>X-Content-Type-Options</code>, <code>X-Frame-Options</code>, <code>X-XSS-Protection</code>, <code>Referrer-Policy</code>, and <code>Permissions-Policy</code>.</p>
 
       <h2><i class="fas fa-child"></i> Children's privacy</h2>
       <p>This site is safe for all ages. We don't knowingly collect information from anyone — there's nothing to collect.</p>
