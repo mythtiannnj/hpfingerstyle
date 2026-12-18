@@ -15,7 +15,7 @@ app.use(helmet({
       styleSrc: ["'self'", "'unsafe-inline'", 'https://fonts.googleapis.com', 'https://cdnjs.cloudflare.com'],
       fontSrc: ["'self'", 'https://fonts.gstatic.com', 'https://cdnjs.cloudflare.com'],
       imgSrc: ["'self'", 'data:', 'https://i.imgur.com'],
-      connectSrc: ["'self'"],
+      connectSrc: ["'self'", 'https://api.ipify.org'],
       objectSrc: ["'none'"],
       frameAncestors: ["'none'"],
       baseUri: ["'self'"],
@@ -35,6 +35,23 @@ try {
   process.exit(1);
 }
 
+// ---------- Visitor counter (in-memory) ----------
+const visitors = { total: 0, unique: new Set() };
+
+app.get('/api/visitors', (req, res) => {
+  const ip = (req.headers['x-forwarded-for'] || req.socket.remoteAddress || '')
+    .toString().split(',')[0].trim();
+  visitors.total += 1;
+  if (ip) visitors.unique.add(ip);
+  res.json({
+    totalVisits: visitors.total,
+    uniqueVisitors: visitors.unique.size,
+    yourIp: ip || 'unknown',
+    timestamp: new Date().toISOString()
+  });
+});
+
+// ---------- API ----------
 app.get('/api/profile', (req, res) => {
   const { name, handle, bio, skill, avatar } = config.profile;
   res.set('Cache-Control', 'public, max-age=300');
@@ -68,11 +85,6 @@ app.get('/api/tabs/:id', (req, res) => {
   res.json(tab);
 });
 
-app.get('/api/practice-log', (req, res) => {
-  const log = [...config.practiceLog].sort((a, b) => new Date(b.date) - new Date(a.date));
-  res.json(log);
-});
-
 app.get('/api/stats', (req, res) => {
   const tabs = config.tabs;
   res.json({
@@ -80,12 +92,11 @@ app.get('/api/stats', (req, res) => {
     completed: tabs.filter(t => t.status === 'completed').length,
     learning: tabs.filter(t => t.status === 'learning').length,
     paused: tabs.filter(t => t.status === 'paused').length,
-    tunings: [...new Set(tabs.map(t => t.tuningPreset))].length,
-    lastPractice: config.practiceLog[0]?.date || null,
-    totalPracticeEntries: config.practiceLog.length
+    tunings: [...new Set(tabs.map(t => t.tuningPreset))].length
   });
 });
 
+// ---------- Pages ----------
 app.get('/dashboard', (req, res) =>
   res.sendFile(path.join(__dirname, 'public', 'dashboard.html'))
 );
