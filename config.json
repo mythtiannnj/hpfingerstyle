@@ -9,16 +9,16 @@
   "tabs": [
     {
       "id": "tab-001",
-      "title": "Scarborough Fair (Simplified)",
-      "description": "Beginner-friendly fingerstyle arrangement in A minor.",
-      "tuning": "Standard (E A D G B E)",
-      "tuningPreset": "standard",
-      "capo": 0,
-      "driveUrl": "https://drive.google.com/file/d/EXAMPLE_ID_1/view",
-      "downloadUrl": "https://drive.google.com/uc?export=download&id=EXAMPLE_ID_1",
+      "title": "Totoong Tayo",
+      "description": "Arranged by Chris — fingerstyle arrangement in D G C F A D tuning with capo on fret 2.",
+      "tuning": "D G C F A D",
+      "tuningPreset": "full-step",
+      "capo": 2,
+      "driveUrl": "https://drive.google.com/file/d/1qodZK9wtgsnxqfWEpTGCjabxLMYZXGc5/view?usp=drivesdk",
+      "downloadUrl": "https://drive.google.com/uc?export=download&id=1qodZK9wtgsnxqfWEpTGCjabxLMYZXGc5",
       "difficulty": "Beginner",
       "status": "learning",
-      "date": "2025-01-15"
+      "date": "2026-12-18"
     }
   ]
 }
