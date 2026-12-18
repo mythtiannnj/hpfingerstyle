@@ -11,8 +11,7 @@
     (function() {
       const saved = localStorage.getItem('chrisfingerstyle.theme');
       const prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
-      const theme = saved || (prefersLight ? 'light' : 'dark');
-      document.documentElement.dataset.theme = theme;
+      document.documentElement.dataset.theme = saved || (prefersLight ? 'light' : 'dark');
     })();
   </script>
   <style>
@@ -21,7 +20,7 @@
       --border: #2a2435; --border-soft: #1e1a27;
       --text: #f4f1f8; --text-muted: #a89eb8; --text-dim: #6b627c;
       --accent: #b794f6; --accent-strong: #8b5cf6; --accent-glow: rgba(139,92,246,0.35);
-      --green: #34d399; --yellow: #fbbf24; --pink: #f472b6;
+      --green: #34d399; --yellow: #fbbf24; --pink: #f472b6; --blue: #60a5fa;
       --overlay: rgba(10, 9, 16, 0.92);
       --radius-sm: 12px; --radius-md: 20px; --radius-lg: 28px;
       --shadow-lg: 0 24px 60px -20px rgba(0,0,0,0.8);
@@ -55,7 +54,7 @@
     }
     .app { max-width: 1000px; margin: 0 auto; padding: 1.25rem 1.5rem 3rem; }
 
-    /* ===== GATE ===== */
+    /* ===== PRIVACY GATE ===== */
     .gate {
       position: fixed; inset: 0; z-index: 999;
       background: var(--overlay);
@@ -82,14 +81,8 @@
       box-shadow: 0 0 0 4px rgba(139,92,246,0.15);
       margin-bottom: 1rem;
     }
-    .gate h2 {
-      font-family: var(--font-display); font-size: 1.3rem; font-weight: 700;
-      margin-bottom: 0.5rem;
-    }
-    .gate p {
-      color: var(--text-muted); font-size: 0.88rem; line-height: 1.55;
-      margin-bottom: 1.4rem;
-    }
+    .gate h2 { font-family: var(--font-display); font-size: 1.3rem; font-weight: 700; margin-bottom: 0.5rem; }
+    .gate p { color: var(--text-muted); font-size: 0.88rem; line-height: 1.55; margin-bottom: 1.4rem; }
     .gate-actions { display: flex; flex-direction: column; gap: 0.6rem; }
     .gate-btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
@@ -103,10 +96,7 @@
       color: white; box-shadow: 0 10px 25px -8px var(--accent-glow);
     }
     .gate-btn.primary:hover { transform: translateY(-2px); }
-    .gate-btn.ghost {
-      background: transparent; color: var(--text-muted);
-      border: 1px solid var(--border);
-    }
+    .gate-btn.ghost { background: transparent; color: var(--text-muted); border: 1px solid var(--border); }
     .gate-btn.ghost:hover { background: var(--bg-card); color: var(--text); border-color: var(--accent-strong); }
 
     .main-content { opacity: 0; transition: opacity 0.5s var(--ease); }
@@ -179,20 +169,20 @@
       border: 3px solid var(--accent-strong);
       box-shadow: 0 0 0 5px rgba(139,92,246,0.15), 0 15px 30px -10px var(--accent-glow);
     }
-    .profile-info h1 {
-      font-family: var(--font-display); font-size: 2rem; font-weight: 700;
-      letter-spacing: -0.025em; margin-bottom: 0.3rem;
-    }
-    .profile-info .handle {
-      font-family: var(--font-mono); color: var(--accent); font-size: 0.88rem; margin-bottom: 0.4rem;
-    }
+    .profile-info h1 { font-family: var(--font-display); font-size: 2rem; font-weight: 700; letter-spacing: -0.025em; margin-bottom: 0.3rem; }
+    .profile-info .handle { font-family: var(--font-mono); color: var(--accent); font-size: 0.88rem; margin-bottom: 0.4rem; }
     .profile-info .tagline { color: var(--text-muted); font-size: 0.93rem; }
     .divider { height: 1px; background: var(--border-soft); margin: 2rem 0; }
 
-    /* ===== STATS GRID ===== */
+    .section-title {
+      font-family: var(--font-display); font-size: 1.1rem; font-weight: 600;
+      margin-bottom: 1rem; display: flex; align-items: center; gap: 0.55rem;
+    }
+    .section-title i { color: var(--accent); font-size: 0.95rem; }
+
     .stats-grid {
       display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: 0.8rem; margin-bottom: 2rem;
+      gap: 0.8rem; margin-bottom: 1.5rem;
     }
     .stat {
       background: var(--bg-card); border: 1px solid var(--border-soft);
@@ -210,21 +200,63 @@
     .stat-icon.green { background: linear-gradient(135deg, #34d399, #10b981); }
     .stat-icon.yellow { background: linear-gradient(135deg, #fbbf24, #f59e0b); }
     .stat-icon.pink { background: linear-gradient(135deg, #f472b6, #ec4899); }
-    .stat-icon.gray { background: linear-gradient(135deg, #9ca3af, #6b7280); }
-    .stat-value {
-      font-family: var(--font-display); font-size: 1.6rem; font-weight: 700;
-      line-height: 1; margin-bottom: 0.3rem;
-    }
+    .stat-value { font-family: var(--font-display); font-size: 1.6rem; font-weight: 700; line-height: 1; margin-bottom: 0.3rem; }
     .stat-label {
       font-family: var(--font-mono); font-size: 0.62rem;
-      text-transform: uppercase; letter-spacing: 0.1em;
-      color: var(--text-dim);
+      text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-dim);
     }
 
-    .about-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 2rem; margin-bottom: 2rem; }
-    .about-text h2 {
-      font-family: var(--font-display); font-size: 1.15rem; font-weight: 600; margin-bottom: 1rem;
+    .info-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.8rem; margin-bottom: 1.5rem;
     }
+    .info-card {
+      background: var(--bg-card); border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md); padding: 1.1rem 1.2rem;
+      position: relative; overflow: hidden;
+      transition: transform 0.2s var(--ease), border-color 0.2s var(--ease);
+    }
+    .info-card:hover { transform: translateY(-2px); border-color: var(--accent-strong); }
+    .info-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, var(--accent), var(--pink));
+      opacity: 0; transition: opacity 0.25s var(--ease);
+    }
+    .info-card:hover::before { opacity: 1; }
+    .info-header { display: flex; align-items: center; gap: 0.55rem; margin-bottom: 0.6rem; }
+    .info-icon {
+      width: 30px; height: 30px; border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.78rem; color: white; flex-shrink: 0;
+    }
+    .info-icon.clock { background: linear-gradient(135deg, #60a5fa, #3b82f6); }
+    .info-icon.ip { background: linear-gradient(135deg, #a78bfa, #8b5cf6); }
+    .info-icon.battery { background: linear-gradient(135deg, #34d399, #10b981); }
+    .info-icon.visitors { background: linear-gradient(135deg, #f472b6, #ec4899); }
+    .info-label {
+      font-family: var(--font-mono); font-size: 0.62rem;
+      text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-dim);
+    }
+    .info-value {
+      font-family: var(--font-display); font-size: 1rem; font-weight: 600;
+      line-height: 1.35; color: var(--text); word-break: break-word;
+    }
+    .info-sub { font-family: var(--font-mono); font-size: 0.68rem; color: var(--text-muted); margin-top: 0.3rem; }
+
+    .battery-bar {
+      background: var(--border-soft); height: 6px; border-radius: 40px;
+      overflow: hidden; margin-top: 0.55rem;
+    }
+    .battery-fill {
+      height: 100%; border-radius: 40px;
+      background: linear-gradient(90deg, #34d399, #10b981);
+      transition: width 0.4s var(--ease), background 0.4s var(--ease);
+    }
+    .battery-fill.mid { background: linear-gradient(90deg, #fbbf24, #f59e0b); }
+    .battery-fill.low { background: linear-gradient(90deg, #f87171, #ef4444); }
+
+    .about-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 2rem; margin-bottom: 2rem; }
+    .about-text h2 { font-family: var(--font-display); font-size: 1.15rem; font-weight: 600; margin-bottom: 1rem; }
     .about-text p { color: var(--text-muted); line-height: 1.7; margin-bottom: 1rem; font-size: 0.93rem; }
     .about-text strong { color: var(--text); }
 
@@ -258,10 +290,7 @@
       background: linear-gradient(135deg,#7c3aed,#8b5cf6 50%,#ec4899);
       -webkit-background-clip: text; background-clip: text;
     }
-    .skill-bar {
-      background: var(--border-soft); height: 8px; border-radius: 40px;
-      overflow: hidden; margin-bottom: 0.6rem;
-    }
+    .skill-bar { background: var(--border-soft); height: 8px; border-radius: 40px; overflow: hidden; margin-bottom: 0.6rem; }
     .skill-bar-fill {
       height: 100%; width: 25%;
       background: linear-gradient(90deg, var(--accent-strong), var(--accent), var(--pink));
@@ -270,57 +299,8 @@
       animation: fillBar 1.4s ease 0.3s both;
     }
     @keyframes fillBar { from { width: 0; } }
-    .skill-note {
-      font-size: 0.75rem; color: var(--text-dim);
-      display: inline-flex; align-items: center; gap: 0.4rem;
-    }
+    .skill-note { font-size: 0.75rem; color: var(--text-dim); display: inline-flex; align-items: center; gap: 0.4rem; }
     .skill-note i { color: var(--green); }
-
-    /* ===== PRACTICE LOG TIMELINE ===== */
-    .practice-log h2 {
-      font-family: var(--font-display); font-size: 1.15rem; font-weight: 600;
-      margin-bottom: 1.2rem; display: flex; align-items: center; gap: 0.5rem;
-    }
-    .practice-log h2 i { color: var(--accent); }
-
-    .timeline {
-      position: relative; padding-left: 1.6rem;
-    }
-    .timeline::before {
-      content: ''; position: absolute; left: 6px; top: 6px; bottom: 6px;
-      width: 2px;
-      background: linear-gradient(180deg, var(--accent), var(--pink), transparent);
-      border-radius: 2px;
-    }
-    .timeline-item {
-      position: relative; padding-bottom: 1.2rem;
-      animation: timelineIn 0.5s var(--ease) both;
-    }
-    .timeline-item:last-child { padding-bottom: 0; }
-    @keyframes timelineIn {
-      from { opacity: 0; transform: translateX(-10px); }
-      to { opacity: 1; transform: translateX(0); }
-    }
-    .timeline-item::before {
-      content: ''; position: absolute; left: -1.6rem; top: 4px;
-      width: 14px; height: 14px; border-radius: 50%;
-      background: var(--bg-elev);
-      border: 2px solid var(--accent-strong);
-      box-shadow: 0 0 0 3px rgba(139,92,246,0.15);
-      z-index: 1;
-    }
-    .timeline-item:first-child::before {
-      background: var(--accent-strong);
-      box-shadow: 0 0 0 4px rgba(139,92,246,0.25), 0 0 16px var(--accent-glow);
-    }
-    .timeline-date {
-      font-family: var(--font-mono); font-size: 0.7rem;
-      color: var(--accent); margin-bottom: 0.2rem;
-      text-transform: uppercase; letter-spacing: 0.05em;
-    }
-    .timeline-note {
-      color: var(--text); font-size: 0.92rem; line-height: 1.5;
-    }
 
     .back-link {
       display: inline-flex; align-items: center; gap: 0.5rem;
@@ -383,7 +363,7 @@
         </div>
       </div>
 
-      <!-- STATS -->
+      <div class="section-title"><i class="fas fa-chart-simple"></i> Tab Statistics</div>
       <div class="stats-grid" id="statsGrid">
         <div class="stat">
           <div class="stat-icon purple"><i class="fas fa-file-alt"></i></div>
@@ -404,6 +384,48 @@
           <div class="stat-icon pink"><i class="fas fa-guitar"></i></div>
           <div class="stat-value" id="statTunings">—</div>
           <div class="stat-label">Tunings</div>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="section-title"><i class="fas fa-satellite-dish"></i> Live Info</div>
+      <div class="info-grid">
+        <div class="info-card">
+          <div class="info-header">
+            <div class="info-icon clock"><i class="fas fa-clock"></i></div>
+            <div class="info-label">Current Date &amp; Time</div>
+          </div>
+          <div class="info-value" id="liveDate">—</div>
+          <div class="info-sub" id="liveTime">—</div>
+        </div>
+
+        <div class="info-card">
+          <div class="info-header">
+            <div class="info-icon ip"><i class="fas fa-network-wired"></i></div>
+            <div class="info-label">Your IP Address</div>
+          </div>
+          <div class="info-value" id="liveIp">—</div>
+          <div class="info-sub" id="liveIpSource">fetching…</div>
+        </div>
+
+        <div class="info-card">
+          <div class="info-header">
+            <div class="info-icon battery"><i class="fas fa-battery-three-quarters"></i></div>
+            <div class="info-label">Battery Health</div>
+          </div>
+          <div class="info-value" id="liveBattery">—</div>
+          <div class="battery-bar"><div class="battery-fill" id="batteryFill" style="width:0%"></div></div>
+          <div class="info-sub" id="liveBatterySub">—</div>
+        </div>
+
+        <div class="info-card">
+          <div class="info-header">
+            <div class="info-icon visitors"><i class="fas fa-users"></i></div>
+            <div class="info-label">Visitors Count</div>
+          </div>
+          <div class="info-value" id="liveVisitors">—</div>
+          <div class="info-sub" id="liveVisitorsSub">—</div>
         </div>
       </div>
 
@@ -437,16 +459,6 @@
         </div>
       </div>
 
-      <div class="divider"></div>
-
-      <!-- PRACTICE LOG TIMELINE -->
-      <div class="practice-log">
-        <h2><i class="fas fa-book"></i> Practice Log</h2>
-        <div class="timeline" id="timeline">
-          <div class="empty-state"><i class="fas fa-spinner fa-spin"></i>Loading practice log…</div>
-        </div>
-      </div>
-
       <a href="/" class="back-link">
         <i class="fas fa-arrow-left"></i> Back to Home
       </a>
@@ -454,7 +466,6 @@
   </div>
 
   <script>
-    // ===== THEME =====
     document.getElementById('themeBtn').addEventListener('click', () => {
       const current = document.documentElement.dataset.theme;
       const next = current === 'light' ? 'dark' : 'light';
@@ -462,7 +473,6 @@
       localStorage.setItem('chrisfingerstyle.theme', next);
     });
 
-    // ===== PRIVACY GATE =====
     const POLICY_KEY = 'chrisfingerstyle.policyAccepted';
     const gate = document.getElementById('gate');
     const mainContent = document.getElementById('mainContent');
@@ -478,7 +488,6 @@
       revealContent();
     });
 
-    // ===== PROFILE =====
     fetch('/api/profile').then(r => r.json()).then(p => {
       if (p.avatar) {
         document.getElementById('brandAvatar').src = p.avatar;
@@ -487,7 +496,6 @@
       if (p.bio) document.getElementById('profileBio').textContent = p.bio;
     }).catch(() => {});
 
-    // ===== STATS =====
     fetch('/api/stats').then(r => r.json()).then(s => {
       document.getElementById('statTotal').textContent = s.totalTabs;
       document.getElementById('statCompleted').textContent = s.completed;
@@ -495,31 +503,82 @@
       document.getElementById('statTunings').textContent = s.tunings;
     }).catch(() => {});
 
-    // ===== PRACTICE LOG TIMELINE =====
-    fetch('/api/practice-log').then(r => r.json()).then(log => {
-      const timeline = document.getElementById('timeline');
-      if (!log.length) {
-        timeline.innerHTML = '<div class="empty-state"><i class="fas fa-book"></i>No practice log entries yet.</div>';
-        return;
-      }
-      timeline.innerHTML = '';
-      log.forEach((entry, i) => {
-        const item = document.createElement('div');
-        item.className = 'timeline-item';
-        item.style.animationDelay = (i * 0.08) + 's';
-        const date = new Date(entry.date).toLocaleDateString('en-US', {
-          year: 'numeric', month: 'short', day: 'numeric'
-        });
-        item.innerHTML = `
-          <div class="timeline-date">${date}</div>
-          <div class="timeline-note">${entry.note}</div>
-        `;
-        timeline.appendChild(item);
+    const dateEl = document.getElementById('liveDate');
+    const timeEl = document.getElementById('liveTime');
+    function tickClock() {
+      const now = new Date();
+      dateEl.textContent = now.toLocaleDateString('en-US', {
+        weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'
       });
-    }).catch(() => {
-      document.getElementById('timeline').innerHTML =
-        '<div class="empty-state"><i class="fas fa-exclamation-triangle"></i>Could not load practice log.</div>';
-    });
+      timeEl.textContent = now.toLocaleTimeString('en-US', {
+        hour: '2-digit', minute: '2-digit', second: '2-digit'
+      });
+    }
+    tickClock();
+    setInterval(tickClock, 1000);
+
+    const ipEl = document.getElementById('liveIp');
+    const ipSourceEl = document.getElementById('liveIpSource');
+    const visitorsEl = document.getElementById('liveVisitors');
+    const visitorsSubEl = document.getElementById('liveVisitorsSub');
+
+    fetch('/api/visitors')
+      .then(r => r.json())
+      .then(data => {
+        ipEl.textContent = data.yourIp || 'unknown';
+        ipSourceEl.textContent = 'via server';
+        visitorsEl.textContent = data.totalVisits;
+        visitorsSubEl.textContent = `${data.uniqueVisitors} unique visitors`;
+      })
+      .catch(() => {
+        fetch('https://api.ipify.org?format=json')
+          .then(r => r.json())
+          .then(d => {
+            ipEl.textContent = d.ip;
+            ipSourceEl.textContent = 'via ipify';
+          })
+          .catch(() => {
+            ipEl.textContent = 'unavailable';
+            ipSourceEl.textContent = 'could not fetch';
+          });
+        visitorsEl.textContent = '—';
+        visitorsSubEl.textContent = 'server unavailable';
+      });
+
+    const batteryEl = document.getElementById('liveBattery');
+    const batteryFill = document.getElementById('batteryFill');
+    const batterySub = document.getElementById('liveBatterySub');
+
+    if ('getBattery' in navigator) {
+      navigator.getBattery().then(battery => {
+        function updateBattery() {
+          const pct = Math.round(battery.level * 100);
+          batteryEl.textContent = `${pct}%`;
+          batteryFill.style.width = pct + '%';
+          batteryFill.classList.remove('mid', 'low');
+          if (pct <= 20) batteryFill.classList.add('low');
+          else if (pct <= 50) batteryFill.classList.add('mid');
+
+          const parts = [];
+          parts.push(battery.charging ? '⚡ charging' : 'not charging');
+          if (battery.dischargingTime && battery.dischargingTime !== Infinity && !battery.charging) {
+            const mins = Math.round(battery.dischargingTime / 60);
+            if (mins > 0) parts.push(`~${mins} min left`);
+          }
+          batterySub.textContent = parts.join(' · ');
+        }
+        updateBattery();
+        battery.addEventListener('levelchange', updateBattery);
+        battery.addEventListener('chargingchange', updateBattery);
+        battery.addEventListener('dischargingtimechange', updateBattery);
+      }).catch(() => {
+        batteryEl.textContent = 'unavailable';
+        batterySub.textContent = 'Battery API not available';
+      });
+    } else {
+      batteryEl.textContent = 'unsupported';
+      batterySub.textContent = 'Browser does not expose Battery API';
+    }
   </script>
 </body>
 </html>
